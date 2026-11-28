@@ -66,29 +66,32 @@ SOC Sentinel addresses the practical problem of turning heterogeneous security-e
 
 ### 02. [KASEVRA - Digital Evidence & Integrity Toolkit](https://github.com/Hritam06/kasevra)
 
-**Offline-First Digital Evidence & Integrity Toolkit** · **v2.0.0**  
-<sub>Digital Forensics · Evidence Integrity · Forensic Reporting</sub>
+**Offline-First Digital Evidence Acquisition, Verification & Forensic Analysis Toolkit** · **v3.0.0**  
+<sub>Digital Forensics · Evidence Integrity · Chain of Custody · Forensic Analysis</sub>
 
-KASEVRA addresses file-level evidence handling by providing an offline-first workflow to acquire selected files, record their SHA-256 hashes, verify collected content and compare it with reference baselines. Its V2.0.0 programmatic API extends this workflow with signed manifests, hash-linked custody records and structured reports.
+KASEVRA addresses the challenges of preserving, verifying and investigating digital evidence through an offline-first Python toolkit. The V3.0.0 framework extends its existing V1 command-line and V2 programmatic workflows with versioned evidence manifests, independent offline verification, forensic baseline comparison, timeline reconstruction, Merkle-tree verification, secure evidence storage, deterministic packaging and structured case management.
 
 **Key Capabilities**
 
-- Selected-file acquisition with streamed SHA-256 hashing and a versioned evidence manifest.
-- Canonical manifest serialization and digest validation.
-- Independent verification that distinguishes matching, modified, missing, unexpected and errored evidence.
-- Reference baseline creation and comparison.
-- Ed25519 key management and detached signatures over manifest bytes.
-- Hash-linked chain-of-custody events with append and validation helpers.
-- Structured JSON and HTML reporting.
-- V1 command-line interface retained for backward compatibility; V2 capabilities are exposed through programmatic Python APIs.
+- Advanced evidence acquisition supporting selected-file and expanded recursive or multi-source workflows, with streamed SHA-256 hashing and structured acquisition outcomes.
+- Versioned V2 and V3 evidence manifests, canonical serialization, digest validation and collection provenance.
+- Independent integrity verification of manifests, collections and evidence records, with structured verification outcomes.
+- Forensic baseline creation and comparison, including V3 provenance binding and evidence-state reporting.
+- Hash-linked chain-of-custody records with sequence, event, case and manifest consistency validation.
+- Independent offline verification and deterministic timeline reconstruction using supported manifest and validated custody records.
+- Merkle-tree verification with domain-separated evidence leaves, tree construction and inclusion proofs.
+- Secure evidence storage, protected output handling and deterministic ZIP evidence packaging with offline verification.
+- Cryptographic key management supporting protected local key handling, HMAC-SHA256 operations and key rotation, alongside retained V2 Ed25519 detached-signature functionality.
+- Structured case management through versioned case records, an append-only JSONL event ledger, hash-chain validation and checkpoint support.
+- Structured JSON and HTML forensic reporting with deterministic integrity digests.
 
-A matching hash supports an integrity comparison; it does not independently establish evidence authenticity, provenance or legal admissibility.
+V3 manifests explicitly retain an unsigned signature state. HMAC-SHA256 uses a shared secret and does not provide asymmetric digital signatures or non-repudiation. Hash verification, custody records and Merkle proofs do not independently establish evidence authenticity, provenance or legal admissibility.
 
-**Technology Stack:** Python, SHA-256, Ed25519, cryptography, Typer, Rich, pytest, Ruff, GitHub Actions.
+**Technology Stack:** Python 3.11+, SHA-256, HMAC-SHA256, Ed25519, cryptography, Typer, Rich, JSON, JSONL, YAML, pytest, pytest-cov, Ruff, GitHub Actions.
 
-**Validation:** 145 tests passed, 1 platform-specific test skipped locally. Cross-platform CI passed across Ubuntu, macOS and Windows with Python 3.11–3.14. Wheel and source distribution built and passed package validation.
+**Validation:** Latest maintained `main` branch validation: 336 tests passed, 1 platform-specific test skipped on macOS. Ruff linting, formatting and Python compilation checks passed. GitHub Actions passed all 12 jobs across Ubuntu, macOS and Windows using Python 3.11–3.14. Wheel and source distributions built successfully, with distribution metadata, V2/V3 module imports, isolated installation and CLI startup verified. These results refer to the subsequently maintained `main` branch, not exclusively to the immutable V3.0.0 release-tag commit.
 
-**Project Resources:** [Repository](https://github.com/Hritam06/kasevra) · [Documentation](https://github.com/Hritam06/kasevra/blob/main/README.md) · [v2.0.0 Release](https://github.com/Hritam06/kasevra/releases/tag/v2.0.0)
+**Project Resources:** [Repository](https://github.com/Hritam06/kasevra) · [Documentation](https://github.com/Hritam06/kasevra/blob/main/README.md) · [V3.0.0 Technical Documentation](https://github.com/Hritam06/kasevra/blob/main/docs/KASEVRA_V3.0.0.md) · [v3.0.0 Release](https://github.com/Hritam06/kasevra/releases/tag/v3.0.0)
 
 ---
 
